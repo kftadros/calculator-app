@@ -5,6 +5,8 @@ A fully functional calculator built with Python and tkinter.
 ## Features
 
 - Basic arithmetic operations (+, -, *, /)
+- Square root (√) button
+- Power button (^) to square numbers
 - Parentheses support for complex expressions
 - Percentage calculations
 - Keyboard input support
