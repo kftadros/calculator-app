@@ -1,6 +1,11 @@
+# Calculator App - Simple calculator built with tkinter
+# Features: basic math, keyboard support, percentage, parentheses
+
 import tkinter as tk
 
+# Main Calculator class - handles all GUI and calculations
 class Calculator:
+    # Initialize the calculator window and all buttons
     def __init__(self, root):
         self.root = root
         self.root.title("Calculator")
@@ -22,7 +27,7 @@ class Calculator:
             ["4", "5", "6", "*"],
             ["1", "2", "3", "-"],
             ["0", ".", "=", "+"],
-            ["(", ")", "√", "C"]
+            ["(", ")", "^", "C"]
         ]
         
         button_frame = tk.Frame(root)
@@ -52,6 +57,7 @@ class Calculator:
         
         btn.pack(side="left", fill="both", expand=True, padx=2)
     
+    # Handle button clicks and perform calculations
     def on_button_click(self, char):
         current = self.display_var.get()
         if char == "C":
