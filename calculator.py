@@ -22,7 +22,7 @@ class Calculator:
             ["4", "5", "6", "*"],
             ["1", "2", "3", "-"],
             ["0", ".", "=", "+"],
-            ["C", "Backspace"]
+            ["(", ")", "√", "C"]
         ]
         
         button_frame = tk.Frame(root)
@@ -54,7 +54,6 @@ class Calculator:
     
     def on_button_click(self, char):
         current = self.display_var.get()
-        
         if char == "C":
             self.display_var.set("0")
         elif char == "Backspace":
@@ -62,9 +61,28 @@ class Calculator:
                 self.display_var.set(current[:-1])
             else:
                 self.display_var.set("0")
+        elif char == "√":
+            try:
+                result = float(current) ** 0.5
+                self.display_var.set(str(result))
+            except:
+                self.display_var.set("Error")
+        elif char == "^":
+            try:
+                result = float(current) ** 2
+                self.display_var.set(str(result))
+            except:
+                self.display_var.set("Error")
+        elif char == "%":
+            try:
+                result = float(current) / 100
+                self.display_var.set(str(result))
+            except:
+                self.display_var.set("Error")
         elif char == "=":
             try:
                 result = eval(current)
+                self.last_result = result
                 self.display_var.set(str(result))
             except:
                 self.display_var.set("Error")
